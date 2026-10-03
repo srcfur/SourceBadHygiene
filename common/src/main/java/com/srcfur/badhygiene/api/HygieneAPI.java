@@ -27,7 +27,7 @@ public abstract class HygieneAPI {
     public void spawnUrinePuddleOnPlayer(ServerPlayer plr){
         if(onPlayerMakePuddle(plr)) return;
         if(plr.level().getBlockState(plr.blockPosition()).getBlock() != Blocks.AIR) return;
-        plr.level().setBlockAndUpdate(plr.blockPosition(), BadHygieneBlocks.UrinePuddle.defaultBlockState());
+        plr.level().setBlockAndUpdate(plr.blockPosition(), BadHygieneBlocks.UrinePuddle.get().defaultBlockState());
     }
     public void playerSoilArmor(ServerPlayer plr){
         Inventory inv = plr.getInventory();
@@ -35,13 +35,13 @@ public abstract class HygieneAPI {
         ArrayList<ItemStack> validSoilable = new ArrayList<>();
         for(ItemStack stack : armor){
             if(stack.isEmpty()) continue;
-            if(stack.getOrDefault(BadHygieneDataComponents.Soiled, false)) continue;
+            if(stack.getOrDefault(BadHygieneDataComponents.Soiled.get(), false)) continue;
             validSoilable.add(stack);
         }
         while(!validSoilable.isEmpty()){
             ItemStack stack = validSoilable.get(plr.level().getRandom().nextInt(validSoilable.size()));
             validSoilable.remove(stack);
-            stack.set(BadHygieneDataComponents.Soiled, true);
+            stack.set(BadHygieneDataComponents.Soiled.get(), true);
             if(plr.level().getDifficulty() != Difficulty.HARD) break;
         }
     }
@@ -63,7 +63,7 @@ public abstract class HygieneAPI {
 
             hygienePlayer.setBowels(0);
         }
-        if(plr.level().getBlockState(plr.blockPosition()).getBlock() == BadHygieneBlocks.UrinePuddle && plr.level().getGameTime() % 10 == 0)
+        if(plr.level().getBlockState(plr.blockPosition()).getBlock() == BadHygieneBlocks.UrinePuddle.get() && plr.level().getGameTime() % 10 == 0)
             hygienePlayer.impactHygiene(-1);
         if(plr.isInWaterOrRain())
             hygienePlayer.impactHygiene(1);

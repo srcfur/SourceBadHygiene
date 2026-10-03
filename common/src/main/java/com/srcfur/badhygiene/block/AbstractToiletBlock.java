@@ -58,7 +58,7 @@ public abstract class AbstractToiletBlock extends BaseEntityBlock {
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         AbstractHygienePlayer hygienePlayer = BadHygieneCommon.API.getHygienePlayer(player);
         if(stack.getItem() == Items.BUCKET && state.getValue(BadHygieneBlockProperties.TOILET_USAGE) > 0){
-            if(player.getInventory().add(new ItemStack(BadHygieneItems.Biowaste, 1))){
+            if(player.getInventory().add(new ItemStack(BadHygieneItems.Biowaste.get(), 1))){
                 stack.setCount(stack.getCount() - 1);
                 level.setBlockAndUpdate(pos, state.setValue(BadHygieneBlockProperties.TOILET_USAGE, state.getValue(BadHygieneBlockProperties.TOILET_USAGE) - 1));
                 return InteractionResult.CONSUME;

@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ItemMixin {
     @Inject(at = @At("HEAD"), method = "inventoryTick")
     public void inventoryTick(ItemStack itemStack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot, CallbackInfo info){
-        if(level.getGameTime() % 20 == 0 && itemStack.getOrDefault(BadHygieneDataComponents.Soiled, false)){
+        if(level.getGameTime() % 20 == 0 && itemStack.getOrDefault(BadHygieneDataComponents.Soiled.get(), false)){
             itemStack.setDamageValue(itemStack.getDamageValue() + 1);
             if(itemStack.getDamageValue() == itemStack.getMaxDamage()){
                 if(owner instanceof Player){

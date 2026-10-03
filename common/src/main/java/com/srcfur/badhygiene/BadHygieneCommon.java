@@ -2,7 +2,15 @@ package com.srcfur.badhygiene;
 
 import com.srcfur.badhygiene.api.AbstractHygienePlayer;
 import com.srcfur.badhygiene.api.HygieneAPI;
+import com.srcfur.badhygiene.block.BadHygieneBlocks;
+import com.srcfur.badhygiene.component.BadHygieneDataComponents;
+import com.srcfur.badhygiene.item.BadHygieneItems;
 import com.srcfur.badhygiene.platform.Services;
+import com.srcfur.srclib.utility.BlockHelper;
+import com.srcfur.srclib.utility.DataComponentHelper;
+import com.srcfur.srclib.utility.GenericHelper;
+import com.srcfur.srclib.utility.ItemHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 
 // This class is part of the common project meaning it is shared between all supported loaders. Code written here can only
@@ -26,5 +34,10 @@ public class BadHygieneCommon {
 
             BadHygieneConstants.LOG.info("Hello to the hygiene!");
         }
+    }
+    public static void register() {
+        GenericHelper.registerClass(BadHygieneBlocks.class, BlockHelper.class, GenericHelper.simpleRegisterHandler(BuiltInRegistries.BLOCK));
+        GenericHelper.registerClass(BadHygieneItems.class, ItemHelper.class, GenericHelper.simpleRegisterHandler(BuiltInRegistries.ITEM));
+        GenericHelper.registerClass(BadHygieneDataComponents.class, DataComponentHelper.class, GenericHelper.simpleRegisterHandler(BuiltInRegistries.DATA_COMPONENT_TYPE));
     }
 }

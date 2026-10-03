@@ -31,17 +31,17 @@ public class WashingMachineEntity extends BlockEntity implements Container, Menu
     }
 
     public WashingMachineEntity(BlockPos pos, BlockState state){
-        this(BadHygieneBlockEntities.WashingMachine, pos, state);
+        this(BadHygieneBlockEntities.WashingMachine.getType(), pos, state);
     }
 
     public NonNullList<ItemStack> inventory = NonNullList.withSize(9, ItemStack.EMPTY);
     public int washing_ticks = 0;
 
     public static void Tick(Level level, BlockPos blockPos, BlockState blockState, WashingMachineEntity entity){
-        if(!entity.getItem(0).is(BadHygieneItems.Detergent) && entity.getItem(0).getCount() == 0) return;
+        if(!entity.getItem(0).is(BadHygieneItems.Detergent.get()) && entity.getItem(0).getCount() == 0) return;
         ArrayList<ItemStack> valid = new ArrayList<>();
         for(int i = 0; i < 8; i++){
-            if(entity.getItem(i + 1).getOrDefault(BadHygieneDataComponents.Soiled, false)){
+            if(entity.getItem(i + 1).getOrDefault(BadHygieneDataComponents.Soiled.get(), false)){
                 valid.add(entity.getItem(i + 1));
             }
         }
@@ -50,7 +50,7 @@ public class WashingMachineEntity extends BlockEntity implements Container, Menu
         if(entity.washing_ticks > 80){
             entity.washing_ticks = 0;
             entity.getItem(0).setCount(entity.getItem(0).getCount() - 1);
-            valid.getFirst().set(BadHygieneDataComponents.Soiled, false);
+            valid.getFirst().set(BadHygieneDataComponents.Soiled.get(), false);
         }
     }
 

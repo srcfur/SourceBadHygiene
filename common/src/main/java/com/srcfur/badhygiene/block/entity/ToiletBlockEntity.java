@@ -9,6 +9,6 @@ public class ToiletBlockEntity extends AbstractToiletBlockEntity {
         super(type, worldPosition, blockState);
     }
     public ToiletBlockEntity(BlockPos pos, BlockState state){
-        this(BadHygieneBlockEntities.Toilet, pos, state);
+        this(BadHygieneBlockEntities.Toilet.getType(), pos, state);
     }
 }

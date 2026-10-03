@@ -2,7 +2,12 @@ package com.srcfur.badhygiene;
 
 
 import com.srcfur.badhygiene.attribute.BadHygieneNFAttributes;
+import com.srcfur.badhygiene.block.entity.BadHygieneBlockEntities;
 import com.srcfur.badhygiene.effect.BadHygieneNFEffects;
+import com.srcfur.srclib.utility.BlockEntityHelper;
+import com.srcfur.srclib.utility.GenericHelper;
+import com.srcfur.srclib.utility.NeoforgeHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.players.PlayerList;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -33,7 +38,11 @@ public class BadHygieneMod {
 
     @SubscribeEvent
     public void RegistrationBridge(RegisterEvent event){
-
+        event.register(BuiltInRegistries.BLOCK.key(),
+                _->{
+                    BadHygieneCommon.register();
+                    GenericHelper.registerClass(BadHygieneBlockEntities.class, BlockEntityHelper.class, NeoforgeHelper::registerBlockEntity);
+                });
     }
     public static void ServerTick(ServerTickEvent.Pre event){
         PlayerList players = event.getServer().getPlayerList();

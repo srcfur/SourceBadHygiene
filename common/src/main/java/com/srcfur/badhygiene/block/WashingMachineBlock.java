@@ -61,6 +61,6 @@ public class WashingMachineBlock extends BaseEntityBlock {
 
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState blockState, BlockEntityType<T> type) {
-        return createTickerHelper(type, BadHygieneBlockEntities.WashingMachine, WashingMachineEntity::Tick);
+        return createTickerHelper(type, BadHygieneBlockEntities.WashingMachine.getType(), WashingMachineEntity::Tick);
     }
 }

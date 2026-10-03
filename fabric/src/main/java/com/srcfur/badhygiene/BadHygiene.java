@@ -3,12 +3,15 @@ package com.srcfur.badhygiene;
 import com.srcfur.badhygiene.attachment.HygieneAttachments;
 import com.srcfur.badhygiene.attribute.BadHygieneAttributes;
 import com.srcfur.badhygiene.attribute.BadHygieneAttributesFabric;
-import com.srcfur.badhygiene.block.BadHygieneBlocksFabric;
+import com.srcfur.badhygiene.block.entity.BadHygieneBlockEntities;
 import com.srcfur.badhygiene.block.entity.BadHygieneBlockEntitiesFabric;
 import com.srcfur.badhygiene.component.BadHygieneDataComponentsFabric;
 import com.srcfur.badhygiene.effect.BadHygieneMobEffectsFabric;
 import com.srcfur.badhygiene.item.BadHygieneItemsFabric;
 import com.srcfur.badhygiene.menu.BadHygieneMenusFabric;
+import com.srcfur.srclib.utility.BlockEntityHelper;
+import com.srcfur.srclib.utility.FabricHelper;
+import com.srcfur.srclib.utility.GenericHelper;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -36,9 +39,8 @@ public class BadHygiene implements ModInitializer {
         HygieneAttachments.init();
 
         //Fabric is objectively bad, and registration can happen just when the hell ever... so yeah...
-        BadHygieneBlocksFabric.RegisterBlocks();
-        BadHygieneBlockEntitiesFabric.RegisterBlockEntities();
-        BadHygieneItemsFabric.RegisterItems();
+        BadHygieneCommon.register();
+        GenericHelper.registerClass(BadHygieneBlockEntities.class, BlockEntityHelper.class, FabricHelper::registerBlockEntity);
         BadHygieneMenusFabric.RegisterMenus();
         BadHygieneDataComponentsFabric.RegisterDataComponents();
 
