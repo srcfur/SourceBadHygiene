@@ -22,8 +22,13 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
 
 public abstract class AbstractToiletBlock extends BaseEntityBlock {
     private static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
@@ -73,7 +78,7 @@ public abstract class AbstractToiletBlock extends BaseEntityBlock {
             hygienePlayer.setBladder(0);
             //We funnily enough for once only do this on the client, partially so we can do some config stuff in the future. And I want this to be a standard!
             if(level.isClientSide()) return InteractionResult.SUCCESS;
-            level.setBlockAndUpdate(pos, state.setValue(BadHygieneBlockProperties.TOILET_USAGE, state.getValue(BadHygieneBlockProperties.TOILET_USAGE) + 1));
+            addWasteToToilet(state, level, pos);
             for(Player player1 : level.players()){
                 if(player1.distanceToSqr(pos.getCenter()) < 8){
                     player1.sendSystemMessage(Component.empty().append(player.getDisplayName()).append(Component.literal(" uses the bathroom")));
@@ -82,5 +87,24 @@ public abstract class AbstractToiletBlock extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
+    }
+
+    private void addWasteToToilet(BlockState state, Level level, BlockPos pos){
+        if(hasPipeConnected(pos, level)){
+            HashSet<ImmutablePair<BlockPos, BlockState>> ConnectedSeptic = SewagePipeBlock.SeakConnectBlock(BadHygieneBlocks.SepticTank.get(), level, pos.below());
+            for(int i = 0; i < ConnectedSeptic.size(); i++){
+                ImmutablePair<BlockPos, BlockState> septic = ConnectedSeptic.stream().toList().get(i);
+                if(septic.right.getValue(BadHygieneBlockProperties.SEPTIC_USAGE) < 32){
+                    level.setBlockAndUpdate(septic.left, septic.right.setValue(BadHygieneBlockProperties.SEPTIC_USAGE,
+                            septic.right.getValue(BadHygieneBlockProperties.SEPTIC_USAGE) + 1));
+                    return;
+                }
+            }
+        }
+        level.setBlockAndUpdate(pos, state.setValue(BadHygieneBlockProperties.TOILET_USAGE, state.getValue(BadHygieneBlockProperties.TOILET_USAGE) + 1));
+    }
+
+    private static boolean hasPipeConnected(BlockPos pos, Level level){
+        return level.getBlockState(pos.below()).getBlock() == BadHygieneBlocks.SewagePipe.get();
     }
 }

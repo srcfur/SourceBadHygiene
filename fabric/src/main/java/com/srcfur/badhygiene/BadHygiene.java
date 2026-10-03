@@ -4,10 +4,7 @@ import com.srcfur.badhygiene.attachment.HygieneAttachments;
 import com.srcfur.badhygiene.attribute.BadHygieneAttributes;
 import com.srcfur.badhygiene.attribute.BadHygieneAttributesFabric;
 import com.srcfur.badhygiene.block.entity.BadHygieneBlockEntities;
-import com.srcfur.badhygiene.block.entity.BadHygieneBlockEntitiesFabric;
-import com.srcfur.badhygiene.component.BadHygieneDataComponentsFabric;
 import com.srcfur.badhygiene.effect.BadHygieneMobEffectsFabric;
-import com.srcfur.badhygiene.item.BadHygieneItemsFabric;
 import com.srcfur.badhygiene.menu.BadHygieneMenusFabric;
 import com.srcfur.srclib.utility.BlockEntityHelper;
 import com.srcfur.srclib.utility.FabricHelper;
@@ -42,7 +39,6 @@ public class BadHygiene implements ModInitializer {
         BadHygieneCommon.register();
         GenericHelper.registerClass(BadHygieneBlockEntities.class, BlockEntityHelper.class, FabricHelper::registerBlockEntity);
         BadHygieneMenusFabric.RegisterMenus();
-        BadHygieneDataComponentsFabric.RegisterDataComponents();
 
         //BadHygieneAttributesFabric.RegisterAttributes(); Is actually called in the PLAYER MIXIN WOOHOO (attributes need to exist for the mixin, and fabric sucks >:()
         BadHygieneMobEffectsFabric.RegisterMobEffects();

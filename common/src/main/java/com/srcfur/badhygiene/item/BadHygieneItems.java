@@ -18,8 +18,11 @@ public class BadHygieneItems {
     public static ItemHelper<Item> Biowaste = createHelper("biowaste", ()->new Item(ezKey("biowaste").stacksTo(64)));
     public static ItemHelper<Item> Detergent = createHelper("detergent", ()->new Item(ezKey("detergent").stacksTo(64)));;
     public static ItemHelper<Item> Latrine = createHelper("wooden_latrine", ()->new BlockItem(BadHygieneBlocks.Latrine.get(), ezKey("wooden_latrine").stacksTo(64)));
-    public static ItemHelper<BlockItem> Toilet = createHelper("toilet", ()->new BlockItem(BadHygieneBlocks.Latrine.get(), ezKey("toilet").stacksTo(64)));;
-    public static ItemHelper<BlockItem> WashingMachine = createHelper("washing_machine", ()->new BlockItem(BadHygieneBlocks.Latrine.get(), ezKey("washing_machine").stacksTo(64)));;
+    public static ItemHelper<BlockItem> Toilet = createHelper("toilet", ()->new BlockItem(BadHygieneBlocks.Toilet.get(), ezKey("toilet").stacksTo(64)));;
+    public static ItemHelper<BlockItem> WashingMachine = createHelper("washing_machine", ()->new BlockItem(BadHygieneBlocks.WashingMachine.get(), ezKey("washing_machine").stacksTo(64)));;
+
+    public static ItemHelper<BlockItem> SewagePipe = createHelper("sewage_pipe", ()->new BlockItem(BadHygieneBlocks.SewagePipe.get(), ezKey("sewage_pipe")));
+    public static ItemHelper<BlockItem> SepticTank = createHelper("septic_tank", ()->new BlockItem(BadHygieneBlocks.SepticTank.get(), ezKey("septic_tank")));
 
     private static Item.Properties ezKey(String Name){
         return new Item.Properties().setId(ResourceKey.create(BuiltInRegistries.ITEM.key(), Identifier.fromNamespaceAndPath(BadHygieneConstants.MOD_ID, Name)));
