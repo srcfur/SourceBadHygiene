@@ -23,6 +23,7 @@ public class BadHygieneItems {
 
     public static ItemHelper<BlockItem> SewagePipe = createHelper("sewage_pipe", ()->new BlockItem(BadHygieneBlocks.SewagePipe.get(), ezKey("sewage_pipe")));
     public static ItemHelper<BlockItem> SepticTank = createHelper("septic_tank", ()->new BlockItem(BadHygieneBlocks.SepticTank.get(), ezKey("septic_tank")));
+    public static ItemHelper<BlockItem> SepticFurnace = createHelper("septic_furnace", ()->new BlockItem(BadHygieneBlocks.SepticFurnace.get(), ezKey("septic_furnace")));
 
     private static Item.Properties ezKey(String Name){
         return new Item.Properties().setId(ResourceKey.create(BuiltInRegistries.ITEM.key(), Identifier.fromNamespaceAndPath(BadHygieneConstants.MOD_ID, Name)));

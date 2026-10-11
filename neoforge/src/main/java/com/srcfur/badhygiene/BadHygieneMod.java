@@ -3,7 +3,9 @@ package com.srcfur.badhygiene;
 
 import com.srcfur.badhygiene.attribute.BadHygieneNFAttributes;
 import com.srcfur.badhygiene.block.entity.BadHygieneBlockEntities;
+import com.srcfur.badhygiene.block.entity.SepticFurnaceBlockEntity;
 import com.srcfur.badhygiene.effect.BadHygieneNFEffects;
+import com.srcfur.badhygiene.energy.NeoEnergyAdapter;
 import com.srcfur.srclib.utility.BlockEntityHelper;
 import com.srcfur.srclib.utility.GenericHelper;
 import com.srcfur.srclib.utility.NeoforgeHelper;
@@ -12,6 +14,8 @@ import net.minecraft.server.players.PlayerList;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -43,6 +47,13 @@ public class BadHygieneMod {
                     BadHygieneCommon.register();
                     GenericHelper.registerClass(BadHygieneBlockEntities.class, BlockEntityHelper.class, NeoforgeHelper::registerBlockEntity);
                 });
+    }
+    @SubscribeEvent
+    public void RegisterCapabilities(RegisterCapabilitiesEvent event){
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, BadHygieneBlockEntities.SepticFurnace.getType(), (be, side)->{
+            var storage = be.energyStorage;
+            return storage == null ? null : new NeoEnergyAdapter(storage);
+        });
     }
     public static void ServerTick(ServerTickEvent.Pre event){
         PlayerList players = event.getServer().getPlayerList();

@@ -17,6 +17,7 @@ public class BadHygieneBlocks {
     public static BlockHelper<WashingMachineBlock> WashingMachine = createHelper("washing_machine", ()->new WashingMachineBlock(ezKey("washing_machine")));;
     public static BlockHelper<SewagePipeBlock> SewagePipe = createHelper("sewage_pipe", ()->new SewagePipeBlock(ezKey("sewage_pipe")));
     public static BlockHelper<SepticTankBlock> SepticTank = createHelper("septic_tank", ()-> new SepticTankBlock(ezKey("septic_tank")));
+    public static BlockHelper<SepticFurnaceBlock> SepticFurnace = createHelper("septic_furnace", ()->new SepticFurnaceBlock(ezKey("septic_furnace")));
 
     private static BlockBehaviour.Properties ezKey(String Name){
         return BlockBehaviour.Properties.of().setId(ResourceKey.create(BuiltInRegistries.BLOCK.key(), Identifier.fromNamespaceAndPath(BadHygieneConstants.MOD_ID, Name)));

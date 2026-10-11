@@ -1,5 +1,9 @@
 package com.srcfur.badhygiene.platform.services;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
+
 public interface IPlatformHelper {
 
     /**
@@ -23,6 +27,8 @@ public interface IPlatformHelper {
      * @return True if in a development environment, false otherwise.
      */
     boolean isDevelopmentEnvironment();
+
+    int insertInto(Level level, BlockPos pos, Direction side, int amount);
 
     /**
      * Gets the name of the environment type as a string.
