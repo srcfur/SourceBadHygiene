@@ -2,6 +2,7 @@ package com.srcfur.badhygiene.mixin;
 
 import com.srcfur.badhygiene.BadHygieneCommon;
 import com.srcfur.badhygiene.api.AbstractHygienePlayer;
+import com.srcfur.badhygiene.platform.Services;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
@@ -24,12 +25,15 @@ public class HungerMixin {
 
     @Inject(method = "tick", at = @At("Head"))
     public void badhygigne$tick(ServerPlayer player, CallbackInfo info){
+        //This exists to allow certain mods to override the traditional piss gain :3
+        if(Services.PLATFORM.isModLoaded("toughasnails")){
+            return;
+        }
         ServerLevel level = player.level();
         Difficulty difficulty = level.getDifficulty();
         if (this.exhaustionLevel > 4.0F) {
             AbstractHygienePlayer hygiene = BadHygieneCommon.API.getHygienePlayer(player);
             hygiene.setBladder(hygiene.getBladder() + 1);
-            Logger.getAnonymousLogger().log(Level.INFO, "New Bladder Level :3 " + Integer.toString(hygiene.getBladder()));
         }
     }
 }

@@ -84,4 +84,5 @@ repositories {
 }
 dependencies {
     implementation group: 'com.srcfur', name: 'srclib-neoforge', version: '1.0.0'
+    compileOnly "maven.modrinth:ge1sOdFH:vCvDP82P"
 }

@@ -24,7 +24,6 @@ public class ConsumeableMixin {
             AbstractHygienePlayer hygienePlayer = BadHygieneCommon.API.getHygienePlayer(serverPlayer);
             FoodProperties properties = stack.getOrDefault(DataComponents.FOOD, new FoodProperties(0, 0, false));
             hygienePlayer.setBowels(hygienePlayer.getBowels() + (properties.nutrition() / 3));
-            Logger.getAnonymousLogger().info("New player bowels: " + hygienePlayer.getBowels());
         }
     }
 }
