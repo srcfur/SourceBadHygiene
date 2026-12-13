@@ -51,6 +51,7 @@ public abstract class HygieneAPI {
             if(!onPlayerPeedSelf(plr)){
                 spawnUrinePuddleOnPlayer(plr);
                 hygienePlayer.impactHygiene(-15);
+                hygienePlayer.setBladderStain(true);
             }
 
             hygienePlayer.setBladder(0);
@@ -65,7 +66,11 @@ public abstract class HygieneAPI {
         }
         if(plr.level().getBlockState(plr.blockPosition()).getBlock() == BadHygieneBlocks.UrinePuddle.get() && plr.level().getGameTime() % 10 == 0)
             hygienePlayer.impactHygiene(-1);
-        if(plr.isInWaterOrRain())
+        if(plr.isInWaterOrRain()){
+            if(hygienePlayer.getCleanliness() == 100){
+                hygienePlayer.setBladderStain(false);
+            }
             hygienePlayer.impactHygiene(1);
+        }
     }
 }

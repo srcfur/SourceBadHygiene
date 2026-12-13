@@ -21,6 +21,9 @@ public class HygieneAttachments {
     public static final AttachmentType<Integer> Cleanliness = AttachmentRegistry.create(
             Identifier.fromNamespaceAndPath(BadHygieneConstants.MOD_ID, "cleanliness"),
             builder -> builder.initializer(()->100).persistent(Codec.INT).syncWith(ByteBufCodecs.INT, AttachmentSyncPredicate.all()));
+    public static final AttachmentType<Boolean> PissPants = AttachmentRegistry.create(
+            Identifier.fromNamespaceAndPath(BadHygieneConstants.MOD_ID, "pisspants"),
+            builder -> builder.initializer(()->false).persistent(Codec.BOOL).syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all()));
 
     public static void init(){
 

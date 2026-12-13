@@ -20,11 +20,13 @@ public abstract class AbstractHygienePlayer {
     public abstract int getBowels();
     public abstract int getContinence();
     public abstract int getCleanliness();
+    public abstract boolean getHasBladderStain();
 
     public abstract void setBladder(int bladder);
     public abstract void setBowels(int bowels);
     public abstract void setContinence(int continence);
     public abstract void setCleanliness(int cleanliness);
+    public abstract void setBladderStain(boolean stain);
 
     public int getCalculatedContinence() {
         return (int)Math.floor(getContinence() * getPlayer().getAttribute(BadHygieneAttributes.Continence).getValue());

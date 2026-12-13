@@ -12,7 +12,9 @@
     "DirtyDamageMixin"
   ],
   "client": [
-    "MixinMinecraft"
+    "MixinMinecraft",
+    "AvatarRendererMixin",
+    "AvatarRenderStateMixin"
   ],
   "server": [],
   "injectors": {

@@ -29,6 +29,11 @@ public class FabricHygienePlayer extends AbstractHygienePlayer {
     }
 
     @Override
+    public boolean getHasBladderStain() {
+        return getPlayer().getAttachedOrCreate(HygieneAttachments.PissPants, ()->false);
+    }
+
+    @Override
     public void setBladder(int bladder) {
         getPlayer().setAttached(HygieneAttachments.Bladder, bladder);
     }
@@ -46,5 +51,10 @@ public class FabricHygienePlayer extends AbstractHygienePlayer {
     @Override
     public void setCleanliness(int cleanliness) {
         getPlayer().setAttached(HygieneAttachments.Cleanliness, cleanliness);
+    }
+
+    @Override
+    public void setBladderStain(boolean stain) {
+        getPlayer().setAttached(HygieneAttachments.PissPants, stain);
     }
 }

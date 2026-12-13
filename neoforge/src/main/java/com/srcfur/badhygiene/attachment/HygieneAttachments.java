@@ -25,4 +25,6 @@ public class HygieneAttachments {
             ()-> AttachmentType.<Integer>builder(()->100).sync(ByteBufCodecs.INT).serialize(Codec.INT.fieldOf("cleanliness")).build());
     public static final Supplier<AttachmentType<Integer>> Continence = ATTACHMENT_TYPES.register("continence",
             ()-> AttachmentType.<Integer>builder(()->100).sync(ByteBufCodecs.INT).serialize(Codec.INT.fieldOf("continence")).build());
+    public static final Supplier<AttachmentType<Boolean>> PissPants = ATTACHMENT_TYPES.register("pisspants",
+            ()-> AttachmentType.<Boolean>builder(()->false).sync(ByteBufCodecs.BOOL).serialize(Codec.BOOL.fieldOf("pisspants")).build());
 }

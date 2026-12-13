@@ -21,6 +21,11 @@ public class NeoForgeHygienePlayer extends AbstractHygienePlayer{
     public int getCleanliness() { return getPlayer().getData(HygieneAttachments.Cleanliness.get()); }
 
     @Override
+    public boolean getHasBladderStain() {
+        return getPlayer().getData(HygieneAttachments.PissPants.get());
+    }
+
+    @Override
     public void setBladder(int bladder) { getPlayer().setData(HygieneAttachments.Bladder.get(), bladder); }
 
     @Override
@@ -31,4 +36,9 @@ public class NeoForgeHygienePlayer extends AbstractHygienePlayer{
 
     @Override
     public void setCleanliness(int cleanliness) { getPlayer().setData(HygieneAttachments.Cleanliness.get(), cleanliness); }
+
+    @Override
+    public void setBladderStain(boolean stain) {
+        getPlayer().setData(HygieneAttachments.PissPants.get(), stain);
+    }
 }
